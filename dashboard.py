@@ -304,7 +304,7 @@ def make_snapshot(db_path, cutoff):
                     cost[:2] = [None, None]
         raw_checks = dict(
             db.execute(
-                "select 'records',count(*) from events union all select 'tokens',sum(total) from events"
+                "select 'records',count(*) from events union all select 'tokens',coalesce(sum(total),0) from events"
             )
         )
         if (
@@ -314,7 +314,7 @@ def make_snapshot(db_path, cutoff):
             raise ValueError("筛选维度汇总不守恒")
         sources = records(
             db,
-            "select source,count(*) n,sum(total) t from events group by source order by t desc",
+            "select source,count(*) n,coalesce(sum(total),0) t from events group by source order by t desc",
         )
         for s in sources:
             s["source"] = SOURCE_LABELS.get(s["source"], s["source"])

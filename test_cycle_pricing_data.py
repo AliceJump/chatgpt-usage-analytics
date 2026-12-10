@@ -123,3 +123,21 @@ class CyclePricingDataTests(unittest.TestCase):
         rows = [r for r in self.snapshot["rows"] if r["primary"] == "1"]
         self.assertEqual(sum(r["t"] for r in rows), 400_123)
         self.assertEqual(sum(r["t"] for r in rows if r["after_primary"]), 3)
+
+    def test_empty_ledger_builds_zero_row_snapshot(self):
+        cutoff = datetime(2026, 12, 10, tzinfo=timezone.utc).timestamp()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "empty-fixture.sqlite3"
+            with closing(sqlite3.connect(path)) as db, db:
+                db.executescript(ingest.SCHEMA)
+                db.execute("INSERT INTO audit VALUES('cutoff_epoch',?)", (str(cutoff),))
+                cycles.build_cycles(db, cutoff, pool_path=Path(folder) / "none.sqlite3")
+            with (
+                patch("dashboard.reconcile_speed", return_value={"report_rows": 0}),
+                patch("dashboard.chat_catalog", return_value={"count": 0, "earliest": None, "linked_by_id": 0}),
+                patch("pricing.comparison_candidates", return_value=[]),
+            ):
+                snap = dashboard.make_snapshot(path, cutoff)
+            self.assertEqual(snap["rows"], [])
+            self.assertEqual(snap["cycles"], [])
+            self.assertEqual(snap["sources"], [])
