@@ -1,0 +1,9 @@
+.private/
+.ruff_cache/
+launch-*/
+__pycache__/
+*.pyc
+site/.git/
+site/.openai/
+.venv/
+config.json

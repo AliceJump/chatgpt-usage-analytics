@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>ChatGPT Usage Analytics · 用量审计</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="frame">
+      <aside>
+        <a class="brand" href="#overview"
+          ><i class="brandmark" aria-hidden="true"
+            ><b></b><b></b><b></b><b></b></i
+          ><span>Usage Analytics<small>ChatGPT / Codex</small></span></a
+        >
+        <nav aria-label="审计视图">
+          <button data-tab="overview">
+            <i aria-hidden="true">◫</i>用量总览
+          </button>
+          <button data-tab="cycles"><i aria-hidden="true">◷</i>额度周期</button>
+          <button data-tab="audit">
+            <i aria-hidden="true">≣</i>恢复与核对
+          </button>
+          <button data-tab="pricing">
+            <i aria-hidden="true">◇</i>价格与社区实测
+          </button>
+        </nav>
+        <div class="local">
+          <span class="dot"></span>本机审计库<small>Asia / Shanghai</small>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <span>工作区 <b>/</b> 用量审计</span>
+          <div>
+            <select id="snapshot" class="detail-select" aria-label="审计快照">
+              <option value="baseline">启动时的历史快照</option>
+              <option value="latest" selected>后续增量快照</option>
+            </select>
+            <button class="refresh" id="refresh">↻ &nbsp; 更新至现在</button>
+          </div>
+        </header>
+        <div id="status" role="status" aria-live="polite"></div>
+        <div class="title">
+          <div>
+            <p class="eyebrow" id="kicker">USAGE OVERVIEW</p>
+            <h1 id="title">用量总览</h1>
+          </div>
+          <p class="date" id="dates"></p>
+        </div>
+        <section class="filters" id="filters" aria-label="用量筛选">
+          <label
+            >额度窗口<select id="bucket">
+              <option value="primary">主窗口</option>
+              <option value="secondary">次窗口</option>
+            </select></label
+          >
+          <label
+            >周期范围<select id="scope">
+              <option value="all">全部记录</option>
+              <option value="complete">完整周期</option>
+              <option value="drained">完整管至首见 100%</option>
+              <option value="assigned">已关联周期</option>
+              <option value="missing">未关联周期</option>
+            </select></label
+          >
+          <label
+            >指定周期<select id="windowId">
+              <option value="*">全部周期</option>
+            </select></label
+          >
+          <label>订阅档位<select id="plan"></select></label>
+          <label>模型<select id="model"></select></label>
+          <label
+            >价目日期<select id="basis">
+              <option value="historical">用量发生日</option>
+              <option value="snapshot">核实日快照</option>
+            </select></label
+          >
+          <label
+            >价格口径<select id="pricingMode">
+              <option value="base">Standard 基础价</option>
+              <option value="premium">启用长上下文溢价</option>
+            </select></label
+          >
+          <button id="clear" class="clear">重置筛选</button>
+        </section>
+        <section id="view"></section>
+        <footer>ChatGPT Usage Analytics <span id="footdate"></span></footer>
+      </main>
+    </div>
+  </body>
+</html>

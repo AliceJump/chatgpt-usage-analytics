@@ -1,0 +1,10 @@
+{
+  "port": 18473,
+  "baseline_cutoff": "",
+  "codex_home": "~/.codex",
+  "rollout_roots": [],
+  "cc_switch_dir": "~/.cc-switch",
+  "codexpool_db": "%LOCALAPPDATA%/CodexPool/usage.sqlite",
+  "codex_desktop_logs_dir": "%LOCALAPPDATA%/Codex/Logs",
+  "token_speed_report_js": "~/Documents/Codex/TokenSpeedReport/codex-speed-data.js"
+}
